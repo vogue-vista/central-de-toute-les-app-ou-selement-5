@@ -82,14 +82,21 @@ if not st.session_state.est_abonne:
             """
         components.html(paypal_html, height=150, scrolling=False)
         
-    with col_connexion:
-               if st.button("Se connecter au Pack Élite", use_container_width=True):
+      with col_connexion:
+        st.subheader("🔑 Espace Membre")
+        st.write("Connectez-vous pour déverrouiller toute la suite.")
+        email = st.text_input("Adresse e-mail de l'entreprise")
+        mot_de_passe = st.text_input("Mot de passe", type="password")
+        
+        if st.button("Se connecter au Pack Élite", use_container_width=True):
             if email == "test@client.com" and mot_de_passe == "elite200":
                 st.session_state.est_abonne = True
-                st.session_state.connecte = True  # AJOUT DE CETTE LIGNE POUR SYNCHRONISER LA STARK SUITE
+                st.session_state.connecte = True
                 st.success("Accès accordé à l'intégralité de la suite !")
                 st.rerun()
             else:
+                st.error("Identifiants incorrects ou abonnement inactif.")
+
                 st.error("Identifiants incorrects ou abonnement inactif.")
                 st.session_state.est_abonne = True
                 st.success("Accès accordé à l'intégralité de la suite !")
